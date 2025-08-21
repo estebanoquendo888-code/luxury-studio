@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Studio - Estética y Belleza</title>
+    <meta name="description" content="Luxury Studio: Servicios de estética y belleza profesional. Agenda tu cita hoy y vive una experiencia de lujo.">
+    <style>
+        :root {
+            --color-hueso: #f5f5dc;
+            --color-dorado: #a48305;
+            --color-gris: #c3c3c3;
+            --color-blanco: #fff;
+            --color-negro: #000;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-hueso);
+            color: var(--color-negro);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Barra de Búsqueda */
+        .search-bar {
+            background-color: var(--color-dorado);
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        .search-bar input {
+            width: 80%;
+            padding: 10px;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            background-color: var(--color-blanco);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: -40px;
+        }
+
+        /* Banner Principal */
+        .main-banner {
+            background-color: var(--color-gris);
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            color: var(--color-negro);
+        }
+
+        .main-banner .logo-placeholder {
+            width: 150px;
+            height: 150px;
+            background-color: var(--color-dorado);
+            border-radius: 50%;
+            margin-right: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--color-blanco);
+            font-weight: bold;
+        }
+        
+        .main-banner .content {
+            flex-grow: 1;
+        }
+
+        .main-banner h1 {
+            font-size: 2.5em;
+            color: var(--color-dorado);
+            margin: 0 0 10px 0;
+        }
+
+        .main-banner p {
+            font-size: 1.2em;
+            font-style: italic;
+        }
+        
+        .contact-info {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: right;
+            font-size: 0.9em;
+        }
+
+        .contact-info div {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+
+        /* Servicios */
+        .services-section {
+            padding: 50px 0;
+            background-color: var(--color-hueso);
+            text-align: center;
+        }
+
+        .services-section h2 {
+            font-size: 2em;
+            color: var(--color-dorado);
+            margin-bottom: 30px;
+        }
+        
+        .service-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .service-card {
+            background-color: var(--color-blanco);
+            border: 1px solid var(--color-gris);
+            border-radius: 10px;
+            padding: 20px;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card .img-placeholder {
+            width: 100%;
+            height: 120px;
+            background-color: var(--color-gris);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--color-negro);
+        }
+
+        .service-card h3 {
+            margin: 0;
+            font-size: 1.1em;
+            color: var(--color-dorado);
+        }
+
+        /* Agenda */
+        .agenda-section {
+            background-color: var(--color-gris);
+            padding: 50px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .agenda-section .background-image-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #a4830580; /* Dorado semi-transparente */
+            background-size: cover;
+            background-position: center;
+            filter: blur(5px);
+            z-index: 1;
+        }
+
+        .agenda-section .content {
+            position: relative;
+            z-index: 2;
+            color: var(--color-blanco);
+        }
+
+        .agenda-section h2 {
+            font-size: 2.5em;
+            color: var(--color-dorado);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .agenda-section .agenda-link {
+            display: inline-block;
+            background-color: var(--color-dorado);
+            color: var(--color-blanco);
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        .agenda-section .agenda-link:hover {
+            background-color: #8c7204;
+        }
+
+        /* Reseñas */
+        .reviews-section {
+            padding: 50px 0;
+            background-color: var(--color-hueso);
+            overflow: hidden;
+        }
+
+        .reviews-section h2 {
+            font-size: 2em;
+            color: var(--color-dorado);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .reviews-slider {
+            display: flex;
+            gap: 20px;
+            animation: scroll-reviews 15s linear infinite;
+        }
+
+        .review-card {
+            min-width: 300px;
+            background-color: var(--color-blanco);
+            border: 1px solid var(--color-gris);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .review-card .img-placeholder {
+            width: 100%;
+            height: 180px;
+            background-color: var(--color-gris);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--color-negro);
+        }
+
+        .review-card p {
+            font-style: italic;
+        }
+
+        @keyframes scroll-reviews {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+
+        /* Pie de Página */
+        .footer {
+            background-color: var(--color-gris);
+            color: var(--color-negro);
+            text-align: center;
+            padding: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Barra de búsqueda -->
+    <div class="search-bar">
+        <input type="text" placeholder="Buscar servicios...">
+        <button>🔍</button>
+    </div>
+
+    <!-- Banner principal -->
+    <div class="main-banner container">
+        <div class="logo-placeholder">LOGO</div>
+        <div class="content">
+            <h1>Luxury Studio</h1>
+            <p>Tu lugar de confianza en estética y belleza</p>
+        </div>
+        <div class="contact-info">
+            <div>📞 +57 300 123 4567</div>
+            <div>📍 Medellín, Colombia</div>
+        </div>
+    </div>
+
+    <!-- Servicios -->
+    <section class="services-section">
+        <h2>Nuestros Servicios</h2>
+        <div class="service-cards">
+            <div class="service-card">
+                <div class="img-placeholder">Imagen</div>
+                <h3>Manicure</h3>
+            </div>
+            <div class="service-card">
+                <div class="img-placeholder">Imagen</div>
+                <h3>Pedicure</h3>
+            </div>
+            <div class="service-card">
+                <div class="img-placeholder">Imagen</div>
+                <h3>Masajes</h3>
+            </div>
+            <div class="service-card">
+                <div class="img-placeholder">Imagen</div>
+                <h3>Tratamientos Faciales</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agenda -->
+    <section class="agenda-section">
+        <div class="background-image-placeholder"></div>
+        <div class="content">
+            <h2>Agenda tu Cita</h2>
+            <a href="#" class="agenda-link">Reservar Ahora</a>
+        </div>
+    </section>
+
+    <!-- Reseñas -->
+    <section class="reviews-section">
+        <h2>Lo que dicen nuestros clientes</h2>
+        <div class="reviews-slider">
+            <div class="review-card">
+                <div class="img-placeholder">Foto Cliente</div>
+                <p>"Excelente servicio, muy profesionales"</p>
+            </div>
+            <div class="review-card">
+                <div class="img-placeholder">Foto Cliente</div>
+                <p>"Me encantó la atención, volveré pronto"</p>
+            </div>
+            <div
